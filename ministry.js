@@ -97,7 +97,7 @@ if($('days')){
  if(d.getTime()===day*86400000)cell.setAttribute('aria-current','date');
  if(t){
  const title=sun?'St. Andrew worship · 10:30 am':'Bible study · 7:30 pm';
- cell.href=sun?'locations.html':'bible-study.html';
+ cell.href=sun?'locations.html':'index.html#services';
  if(sun)cell.style.cssText='background:#e6cb97;color:#142d47';
  cell.setAttribute('aria-label',i+' '+$('month').textContent+' '+title);
  const item=document.createElement('a');item.href=cell.href;
