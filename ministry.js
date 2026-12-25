@@ -91,11 +91,18 @@ if($('days')){
  $('month').textContent=first.toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
  $('days').replaceChildren();$('dates').replaceChildren();
  for(let i=1;i<=new Date(Date.UTC(year,month+offset+1,0)).getUTCDate();i++){
- const d=new Date(Date.UTC(year,month+offset,i)),t=d.getUTCDay()===2;
+ const d=new Date(Date.UTC(year,month+offset,i)),sun=d.getUTCDay()===0,t=sun||d.getUTCDay()===2;
  const cell=document.createElement(t?'a':'span');cell.textContent=i;
  if(i===1)cell.style.gridColumnStart=first.getUTCDay()+1;
  if(d.getTime()===day*86400000)cell.setAttribute('aria-current','date');
- if(t){cell.href='bible-study.html';cell.setAttribute('aria-label',i+' '+$('month').textContent+' Bible study, 7:30 pm');const item=document.createElement('a');item.href=cell.href;item.textContent='Tue '+i+' · Bible study · 7:30 pm ↗';$('dates').append(item)}
+ if(t){
+ const title=sun?'St. Andrew worship · 10:30 am':'Bible study · 7:30 pm';
+ cell.href=sun?'locations.html':'bible-study.html';
+ if(sun)cell.style.cssText='background:#e6cb97;color:#142d47';
+ cell.setAttribute('aria-label',i+' '+$('month').textContent+' '+title);
+ const item=document.createElement('a');item.href=cell.href;
+ item.textContent=(sun?'Sun ':'Tue ')+i+' · '+title+' ↗';$('dates').append(item)
+ }
  $('days').append(cell)
  }}
  $('prev').onclick=()=>{offset--;draw()};$('next').onclick=()=>{offset++;draw()};$('now').onclick=()=>{offset=0;draw()};draw()

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pentecostal Church of the Living God//Barbados//EN
+BEGIN:VEVENT
+UID:st-andrew-sundays@bishopjustinmcintosh.github.io
+DTSTAMP:20261225T034800Z
+DTSTART:20261227T143000Z
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Sunday worship at Pentecostal Church of the Living God
+LOCATION:Belleplaine\, St. Andrew\, Barbados
+URL:https://bishopjustinmcintosh.github.io/locations.html
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Sunday worship begins in 30 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR
