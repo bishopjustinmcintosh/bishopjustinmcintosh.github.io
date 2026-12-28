@@ -1,0 +1,22 @@
+
+.brand .brand-icon{width:64px;height:auto;border-radius:50%}
+.hero .hero-grid{grid-template-columns:1.15fr 1fr;gap:5%;padding:56px 0}
+.hero h1,#about h1{font:normal clamp(38px,4.2vw,58px)/1.04 Georgia,serif;letter-spacing:-.03em;margin:0 0 24px}
+.hero h1 em{display:block;color:#f4d9a1}
+.hero p:not(.eyebrow){font-size:17px;margin-bottom:16px}
+.bible{display:block;width:100%;border-radius:14px;box-shadow:0 12px 36px #05152830}
+.hero .bible{border:1px solid #d8b879}
+.mission-link{display:block;text-align:center;color:#f3d59b;padding:20px 0;text-decoration:underline;text-underline-offset:5px}
+.seal{text-align:center;padding:54px 12px;background:white;border:1px solid #dccdae;border-radius:48% 48% 12px 12px}
+.seal p{font:normal clamp(22px,2.2vw,31px) Georgia;margin:10px auto}
+.seal small{letter-spacing:.14em;text-transform:uppercase}
+.purpose{background:#10243c;color:white}.purpose :is(h2,.eyebrow),.time b{color:#efd294}
+.time p{display:flex;align-items:center;gap:20px;border-top:1px solid #ffffff33;padding:12px 0;margin:0}
+.time b{font:38px Georgia;min-width:38px;text-align:center}
+.values{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;gap:24px;padding:0;margin-top:32px}
+.values li{border-top:2px solid #b19457;font:23px/1.3 Georgia;padding-top:16px}
+#beliefs details{border-bottom:1px solid #d5cbb7}
+#beliefs summary{padding:18px 0;cursor:pointer;font:22px Georgia}
+#beliefs summary span{font:14px system-ui;color:#785a27;margin:0 14px 0 5px}
+#beliefs details p{margin:0 0 22px;line-height:1.8}
+@media(max-width:800px){.hero .hero-grid,.values{grid-template-columns:1fr;gap:20px}.brand .brand-icon{width:44px}.hero .hero-grid{padding:36px 0 16px}.seal{padding:28px 10px}.seal img{width:140px;height:auto}#beliefs summary{font-size:19px}.values{gap:12px}.values li{font-size:20px}}
