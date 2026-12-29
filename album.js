@@ -3,7 +3,7 @@ const photos=[
  {src:'worship-and-praise.webp',caption:'Singing together',width:1536,height:1152},
  {src:'church-community.webp',caption:'Fellowship in the pews',width:1536,height:864},
  {src:'christmas-fellowship.webp',caption:'Christmas celebration',width:1152,height:1536},
- {src:'church-life.webp',caption:'Gathered for worship',width:1152,height:1536},
+ {src:'church-life.webp',caption:'Baby dedication',width:1152,height:1536},
  {src:'celebrating-together.webp',caption:'Christmas smiles',width:1152,height:1536}
 ];
 const leadership={src:'bishop-and-minister-mcintosh.webp',caption:'Bishop Justin McIntosh and Minister Brunetta McIntosh',width:1230,height:1536};
