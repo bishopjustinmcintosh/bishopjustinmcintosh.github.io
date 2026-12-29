@@ -1,15 +1,28 @@
 (()=>{
-const captions=['Praying together outdoors','A quiet moment of prayer','Christmas celebration','A Christmas embrace','Christmas smiles','Gathered for worship','Singing together','Fellowship in the pews','A reading during worship','Pentecostal Church of the Living God, Belleplaine, St. Andrew','Bishop Justin McIntosh and Minister Brunetta McIntosh'];
-const originals=[]; // In caption order, relative paths to approved photos
-const album=document.querySelector('#album'), church=document.querySelector('#churchPhoto'), hero=document.querySelector('.hero-grid .bible');
-originals.forEach((src,i)=>{
- if(!src||!(album||church&&i===9||hero&&i===10))return;
- const img=new Image(),a=document.createElement('a');
- img.alt=captions[i];img.style.cssText='display:block;width:100%;height:auto;border-radius:14px;margin:1rem 0';
- a.href=src;a.hidden=true;a.append(img,document.createTextNode(captions[i]));
- if(album)album.append(a);
- img.onload=()=>{a.hidden=false;if(album)document.querySelector('#noPhotos').hidden=true;
- else if(church)church.append(a);else {a.style.color='inherit';hero.replaceWith(a)}};
- img.onerror=()=>a.remove();img.src=src;
-});
+const photos=[
+ {src:'worship-and-praise.webp',caption:'Singing together',width:1536,height:1152},
+ {src:'church-community.webp',caption:'Fellowship in the pews',width:1536,height:864},
+ {src:'christmas-fellowship.webp',caption:'Christmas celebration',width:1152,height:1536},
+ {src:'church-life.webp',caption:'Gathered for worship',width:1152,height:1536},
+ {src:'celebrating-together.webp',caption:'Christmas smiles',width:1152,height:1536}
+];
+const leadership={src:'bishop-and-minister-mcintosh.webp',caption:'Bishop Justin McIntosh and Minister Brunetta McIntosh',width:1230,height:1536};
+const album=document.querySelector('#album'),hero=document.querySelector('.hero-grid .bible');
+function photoLink(photo){
+ const a=document.createElement('a'),img=new Image();
+ a.href=photo.src;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','View '+photo.caption+' in full size');
+ img.alt=photo.caption;img.width=photo.width;img.height=photo.height;a.append(img);return {a,img};
+}
+if(album)for(const photo of photos){
+ const figure=document.createElement('figure'),{a,img}=photoLink(photo),caption=document.createElement('figcaption');
+ if(photo.width>photo.height)figure.className='wide';
+ caption.textContent=photo.caption;figure.hidden=true;figure.append(a,caption);album.append(figure);
+ img.onload=()=>{figure.hidden=false;document.querySelector('#noPhotos').hidden=true};
+ img.onerror=()=>figure.remove();img.src=photo.src;
+}
+if(hero){
+ const {a,img}=photoLink(leadership);a.className='hero-leadership';a.append(document.createTextNode(leadership.caption));
+ img.onload=()=>hero.replaceWith(a);img.src=leadership.src;
+}
 })();
+
